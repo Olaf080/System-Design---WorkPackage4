@@ -45,16 +45,16 @@ print ("the maximum pull through load is: ", F_pull_through, "N" )
 #pull through continue 4.9
 
 #fastener parameters
-#Df0 = 
-#Dfi = 
-#plate height --> t2 = 
-#wall thickness --> t3 = 
-
-F_total = Fz/n + Mx*y/sum_r2
+Df0 = 6
+Dfi = 4 #m
+#plate height
+t2 = 
+#wall thickness
+t3 = 0.5 #mm 1.7mm the whole thing (metal+composite+metal)
 
 contact_area_plate = math.pi * ((Df0/2)**2 - (Dfi/2)**2)
 
-Pressure_plate = F_total / contact_area_plate
+Pressure_plate = F_pull_through / contact_area_plate
 
 Shear_area_plate = math.pi * Dfi * t2 
 shear_stress_plate = F_pull_through / Shear_area_plate
@@ -62,21 +62,27 @@ shear_stress_plate = F_pull_through / Shear_area_plate
 print("The shear stress in the backup plate is", shear_stress_plate, "MPa")
 
 #check if material passes#
-Y = 325 #[MPa]
-shear_yield = Y / math.sqrt(3)
+Y_plate = 325 #[MPa]
+shear_yield_plate = Y_plate / math.sqrt(3) #using Von Mises#
 
-if shear_stress_plate <= shear_yield:
+if shear_stress_plate <= shear_yield_plate:
     print("Back-up plate passes the pull-through check")
 else:
     print("Back-up plate fails the pull-through check")
+
+Y_wall = 503 #MPa
+shear_yield_wall = Y_wall / math.sqrt(3) #using Von Mises#
 
 Shear_area_wall = math.pi * Dfi * t3
 shear_stress_wall = F_pull_through / Shear_area_wall
 
 print("The shear stress in the backup plate is", shear_stress_wall, "MPa")
 
-if shear_stress_wall <= shear_yield:
+if shear_stress_wall <= shear_yield_wall:
     print("Wall passes the pull-through check")
 else:
     print("Wall fails the pull-through check")
 
+
+print("Contact pressure on the back-up plate:", round(Pressure_plate, 1), "MPa")
+print("Shear stress in the wall metal skin:", round(shear_stress_wall, 1), "MPa")
