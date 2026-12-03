@@ -13,7 +13,7 @@ from FastenerPattern import Spacing
 x_cords = []
 y_cords = []
 
-Spacing(1,2,0,x_cords,y_cords,1,2,2)
+Spacing(0,4,0,x_cords,y_cords,1,2,2)
 
 positions = list(zip(x_cords,y_cords)) #each pair is the coordinates of one fastener#
 
@@ -45,12 +45,12 @@ print ("the maximum pull through load is: ", F_pull_through, "N" )
 #pull through continue 4.9
 
 #fastener parameters
-Df0 = 6
-Dfi = 4 #m
+Df0 = 6.5 #mm
+Dfi = 4 #mm
 #plate height
-t2 = 7 #mm
+t2 = 3 #mm 
 #wall thickness
-t3 = 0.5 #mm 1.7mm the whole thing (metal+composite+metal) 
+t3 = 4 #mm 1.7mm the whole thing (metal+composite+metal) 
 
 contact_area_plate = math.pi * ((Df0/2)**2 - (Dfi/2)**2)
 
@@ -62,7 +62,7 @@ shear_stress_plate = F_pull_through / Shear_area_plate
 print("The shear stress in the backup plate is", shear_stress_plate, "MPa")
 
 #check if material passes#
-Y_plate = 325 #[MPa]
+Y_plate = 503 #[MPa]
 shear_yield_plate = Y_plate / math.sqrt(3) #using Von Mises#
 
 if shear_stress_plate <= shear_yield_plate:

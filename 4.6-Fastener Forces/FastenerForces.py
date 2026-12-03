@@ -11,7 +11,7 @@ from FastenerPattern import Spacing
 F_cgx = 1098.7
 F_cgy = 329.6 
 F_cgz = 329.6
-n = 4
+n = 8
 
 '''
 Assuming that the Fastener Configuration is symmetric around the x,z-axis
