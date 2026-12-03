@@ -48,9 +48,9 @@ print ("the maximum pull through load is: ", F_pull_through, "N" )
 Df0 = 6
 Dfi = 4 #m
 #plate height
-t2 = 
+t2 = 7 #mm
 #wall thickness
-t3 = 0.5 #mm 1.7mm the whole thing (metal+composite+metal)
+t3 = 0.5 #mm 1.7mm the whole thing (metal+composite+metal) 
 
 contact_area_plate = math.pi * ((Df0/2)**2 - (Dfi/2)**2)
 
