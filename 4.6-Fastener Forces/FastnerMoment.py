@@ -48,7 +48,7 @@ def calc_moment(x_cords, y_cords, x, y):
 x_cords = []
 y_cords = []
 
-Spacing(0, 4, 0, x_cords, y_cords, 1, 2, 1)
+Spacing(0, 4, 0, x_cords, y_cords, 1, 2, 2)
 
 #force centred at the centre of the plate
 F = calc_moment (x_cords, y_cords, x=0, y=0)

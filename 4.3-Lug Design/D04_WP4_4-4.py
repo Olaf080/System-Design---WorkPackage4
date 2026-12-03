@@ -163,8 +163,8 @@ def FailChecker(F_a, F_t, W, D, t, Fam, MSafety, L):
     else:
         return True
 
-W_vals = np.arange(0.0201, 0.1, 0.001)
-L_vals = [0.02]
+W_vals = np.arange(0.0101, 0.1, 0.001)
+L_vals = [0.01]
 t_vals = np.arange(0.001, 0.051, 0.001)
 Mat_vals = np.arange(0, 12)
 
