@@ -7,6 +7,9 @@ z_cords = []
 
 #a x b matrix (a vertical, b horizontal)
 
+
+
+
 def Spacing(Mat,DiameterFastener,conservative,x_cords,z_cords,t_1,a,b):
     n=a*b
     if Mat == 0:
@@ -24,7 +27,7 @@ def Spacing(Mat,DiameterFastener,conservative,x_cords,z_cords,t_1,a,b):
 
     W = (Space * (a-1) + 2  *EdgeDistance)
     print(W)
-#conservative: a=3, d=3, 9+9+2=20, a=5,d=2, 10+6+4=20, a=2, d=4, 21, a=7, d=1
+#conservative: a=3, d=3, 9+9+2=20, a=5,d=2, 10+6+4=20, a=2, d=4, 21=, a=7, d=1
     for j in range (0,b):
         i=a
         while i>0:
@@ -49,3 +52,4 @@ def Spacing(Mat,DiameterFastener,conservative,x_cords,z_cords,t_1,a,b):
     print(x_cg,z_cg)
 
 print(Spacing(0,4,0,x_cords,z_cords,1,2,2))
+
